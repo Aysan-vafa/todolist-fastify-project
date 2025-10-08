@@ -1,0 +1,32 @@
+const taskRepository = require("./taskRepository")
+
+module.exports={
+    async  createTaskService(data) {
+     try {
+        const existTask = await taskRepository.findTaskByTitle(data.title);
+        if (existTask) {
+        throw new Error("Task already exits.")
+
+        }
+        const newTask = await taskRepository.createTask(data);
+    return newTask;
+
+     } catch (error) {
+       throw (error);
+
+     }
+    },
+
+    async getTaskByIdService(id) {
+     try{
+      const task = await taskRepository.findTaskById(id);
+      if(!task){
+        throw new Error(`task with id:${id} not found`)
+      }
+      return task;
+     }catch(error){
+      throw error;
+     }
+
+    }
+}
