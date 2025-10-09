@@ -1,3 +1,4 @@
+const { Status } = require("@prisma/client")
 
 craeteTaskSchema ={
     schema:{
@@ -6,7 +7,7 @@ craeteTaskSchema ={
             required :['title','status'],
             properties:{
                 title :{type:'string' , minLength:3 , maxLength:100},
-                status :{type:'string',  enum: ["pending", "in_progress", "done"]},
+                status :{type:'string',  enum: ["todo", "in_progress", "done"]},
                 description :{type:'string', maxLength:250}
 
             }
@@ -18,7 +19,7 @@ craeteTaskSchema ={
                     id:{type:'string'},
                     title:{type:'string'},
                     status:{type:'string'},
-                    description:{type:'string'},
+                    description:{type:'string' ,nullable:true},
                     createdAt:{type:'string'},
                     updatedAt:{type:'string'}
                 }
@@ -27,5 +28,37 @@ craeteTaskSchema ={
         }
     }
 
-}
-module.exports ={craeteTaskSchema}
+},
+getTaskByIdSchema={
+    schema:{
+    params:{
+        type:'object',
+        required:['id'],
+        properties:{
+            id:{type:'string',format:'uuid'}
+        }
+       }
+    },
+       response:{
+        200:{
+            type:'object',
+            properties:{
+            id:{type:'string'},
+            title:{type:'string'},
+            status:{type:'string'},
+            description:{type:'string' ,nullable:true},
+            createdAt:{type:'string'},
+            updatedAt:{type:'string'}
+            }
+        },
+        400:{
+           type: 'object',
+        properties: {
+          statusCode: { type: 'number' },
+          message: { type: 'string' }
+        }
+        }
+       }
+    }
+
+module.exports ={craeteTaskSchema ,getTaskByIdSchema}

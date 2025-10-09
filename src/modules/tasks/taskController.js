@@ -9,7 +9,7 @@ module.exports={
     res.status(200).send({ stausCode: 200 , message:'Task fetched successfully', data:task})
       }catch(error){
     if (error.message.includes('not found')) {
-      res.status(404).send({ stausCode: 404 , message: error.message, data:task})
+      res.status(404).send({ stausCode: 404 , message: error.message})
     }
     res.status(500).send({ statusCode:500 , message: "Internal Server Error"   })
       }

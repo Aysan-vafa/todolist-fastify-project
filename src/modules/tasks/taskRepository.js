@@ -13,8 +13,11 @@ return prisma.task.findFirst({
     where: { title },
   });
    },
+
     async createTask(data) {
      const createdTask = await prisma.task.create({data})
      return createdTask;
     },
+
+   
 }
