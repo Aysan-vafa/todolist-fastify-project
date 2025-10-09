@@ -24,6 +24,15 @@ return prisma.task.findFirst({
         // console.log('tasks:', tasks)
 
         return tasks;
+    },
+
+    async updateTask(id , data){
+        const updatedTask = await prisma.task.update({
+           where:{id},
+           data
+        });
+
+        return updatedTask;
     }
 
 }

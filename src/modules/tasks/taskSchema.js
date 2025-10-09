@@ -1,6 +1,6 @@
 const { Status } = require("@prisma/client")
 
-craeteTaskSchema ={
+const createTaskSchema ={
     schema:{
         body:{
             type :'object',
@@ -12,24 +12,31 @@ craeteTaskSchema ={
 
             }
         },
-        response:{
-            201:{
-                type :'object',
+       response:{
+    201:{
+        type:'object',
+        properties:{
+            statusCode: { type:'number' },
+            message: { type:'string' },
+            data: {
+                type: 'object',
                 properties:{
                     id:{type:'string'},
                     title:{type:'string'},
                     status:{type:'string'},
-                    description:{type:'string' ,nullable:true},
+                    description:{type:'string', nullable:true},
                     createdAt:{type:'string'},
                     updatedAt:{type:'string'}
                 }
-
             }
         }
     }
+}
 
-},
-getTaskByIdSchema={
+    }
+
+}
+const getTaskByIdSchema={
     schema:{
     params:{
         type:'object',
@@ -40,17 +47,24 @@ getTaskByIdSchema={
        },
 
        response:{
-        200:{
-            type:'object',
-            properties:{
-            id:{type:'string'},
-            title:{type:'string'},
-            status:{type:'string'},
-            description:{type:'string' ,nullable:true},
-            createdAt:{type:'string'},
-            updatedAt:{type:'string'}
+        200: {
+        type: 'object',
+        properties: {
+          statusCode: { type: 'number' },
+          message: { type: 'string' },
+          data: {
+            type: 'object',
+            properties: {
+              id: { type: 'string' },
+              title: { type: 'string' },
+              description: { type: 'string', nullable: true },
+              status: { type: 'string' },
+              createdAt: { type: 'string' },
+              updatedAt: { type: 'string' }
             }
-        },
+          }
+        }
+      },
         400:{
         type: 'object',
         properties: {
@@ -59,9 +73,9 @@ getTaskByIdSchema={
         }
         }
        }
-    }},
+    }}
 
-    getAllTasksSchema ={
+ const getAllTasksSchema ={
         response: {
   200: {
     type: 'array',
@@ -80,4 +94,44 @@ getTaskByIdSchema={
 }
     }
 
-module.exports ={craeteTaskSchema ,getTaskByIdSchema ,getAllTasksSchema}
+const updateTaskSchema={
+    schema:{
+     params:{
+        type:'object',
+        required:['id'],
+        properties:{
+            id:{type:'string',format:'uuid'}
+        }
+     },
+     body:{
+        type:'object',
+        required:['title','status','description'],
+        properties:{
+        title: { type: 'string', minLength: 3, maxLength: 100 },
+        description: { type: 'string', maxLength: 250, nullable: true },
+        status: { type: 'string', enum: ['todo', 'in_progress', 'done'] }
+        }
+     },
+      response: {
+      200: {
+        type: 'object',
+        properties: {
+          id: { type: 'string' },
+          title: { type: 'string' },
+          description: { type: 'string', nullable: true },
+          status: { type: 'string' },
+          createdAt: { type: 'string' },
+          updatedAt: { type: 'string' }
+        }
+      },
+      404: {
+        type: 'object',
+        properties: {
+          statusCode: { type: 'number' },
+          message: { type: 'string' }
+        }
+      }
+    }
+    }
+}
+module.exports ={createTaskSchema ,getTaskByIdSchema ,getAllTasksSchema, updateTaskSchema}

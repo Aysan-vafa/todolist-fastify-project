@@ -1,11 +1,11 @@
 const taskController = require('./taskController')
-const {craeteTaskSchema ,getTaskByIdSchema , getAllTasksSchema} = require("./taskSchema")
+const {createTaskSchema ,getTaskByIdSchema , getAllTasksSchema , updateTaskSchema} = require("./taskSchema")
 
 async function taskRoute(fastify,options) {
     fastify.get('/tasks/:id',getTaskByIdSchema,taskController.getTaskByIdController)
     fastify.get('/tasks' ,getAllTasksSchema, taskController.getAllTasksController)
-    fastify.post('/tasks/create',craeteTaskSchema,taskController.createTaskController)
-
+    fastify.post('/tasks/create',createTaskSchema,taskController.createTaskController)
+    fastify.put('/tasks/:id' ,updateTaskSchema,taskController.updateTaskController)
 }
 
 module.exports = taskRoute;

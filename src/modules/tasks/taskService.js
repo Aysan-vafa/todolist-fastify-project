@@ -5,7 +5,7 @@ module.exports={
      try {
         const existTask = await taskRepository.findTaskByTitle(data.title);
         if (existTask) {
-        throw new Error("Task already exits.")
+        throw new Error("Task already exits")
 
         }
         const newTask = await taskRepository.createTask(data);
@@ -36,7 +36,17 @@ module.exports={
         return tasks;
      } catch (error) {
       throw error;
-      
+
      }
+    },
+
+    async updateTaskService(id,data) {
+        try {
+            const task = await this.getTaskByIdService(id);
+            const updatedTask = await taskRepository.updateTask(task.id,data);
+            return updatedTask;
+        } catch (error) {
+         throw error;
+        }
     }
 }
