@@ -19,5 +19,11 @@ return prisma.task.findFirst({
      return createdTask;
     },
 
-   
+    async findAllTasks() {
+        const tasks = await prisma.task.findMany()
+        // console.log('tasks:', tasks)
+
+        return tasks;
+    }
+
 }

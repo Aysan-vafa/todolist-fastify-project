@@ -28,5 +28,15 @@ module.exports={
       throw error;
      }
 
+    },
+
+    async getAllTasksService() {
+     try {
+        const tasks = await taskRepository.findAllTasks();
+        return tasks;
+     } catch (error) {
+      throw error;
+      
+     }
     }
 }

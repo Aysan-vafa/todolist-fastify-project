@@ -37,8 +37,8 @@ getTaskByIdSchema={
         properties:{
             id:{type:'string',format:'uuid'}
         }
-       }
-    },
+       },
+
        response:{
         200:{
             type:'object',
@@ -52,13 +52,32 @@ getTaskByIdSchema={
             }
         },
         400:{
-           type: 'object',
+        type: 'object',
         properties: {
           statusCode: { type: 'number' },
           message: { type: 'string' }
         }
         }
        }
+    }},
+
+    getAllTasksSchema ={
+        response: {
+  200: {
+    type: 'array',
+    items: {
+      type: 'object',
+      properties: {
+        id: { type: 'string' },
+        title: { type: 'string' },
+        description: { type: 'string', nullable: true },
+        status: { type: 'string' },
+        createdAt: { type: 'string' },
+        updatedAt: { type: 'string' }
+      }
+    }
+  }
+}
     }
 
-module.exports ={craeteTaskSchema ,getTaskByIdSchema}
+module.exports ={craeteTaskSchema ,getTaskByIdSchema ,getAllTasksSchema}
