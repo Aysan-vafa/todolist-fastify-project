@@ -94,34 +94,41 @@ const getTaskByIdSchema={
 }
     }
 
-const updateTaskSchema={
-    schema:{
-     params:{
-        type:'object',
-        required:['id'],
-        properties:{
-            id:{type:'string',format:'uuid'}
-        }
-     },
-     body:{
-        type:'object',
-        required:['title','status','description'],
-        properties:{
+const updateTaskSchema = {
+  schema: {
+    params: {
+      type: 'object',
+      required: ['id'],
+      properties: {
+        id: { type: 'string', format: 'uuid' }
+      }
+    },
+    body: {
+      type: 'object',
+      required: ['title', 'status', 'description'],
+      properties: {
         title: { type: 'string', minLength: 3, maxLength: 100 },
         description: { type: 'string', maxLength: 250, nullable: true },
         status: { type: 'string', enum: ['todo', 'in_progress', 'done'] }
-        }
-     },
-      response: {
+      }
+    },
+    response: {
       200: {
         type: 'object',
         properties: {
-          id: { type: 'string' },
-          title: { type: 'string' },
-          description: { type: 'string', nullable: true },
-          status: { type: 'string' },
-          createdAt: { type: 'string' },
-          updatedAt: { type: 'string' }
+          statusCode: { type: 'number' },
+          message: { type: 'string' },
+          data: {
+            type: 'object',
+            properties: {
+              id: { type: 'string' },
+              title: { type: 'string' },
+              description: { type: 'string', nullable: true },
+              status: { type: 'string' },
+              createdAt: { type: 'string' },
+              updatedAt: { type: 'string' }
+            }
+          }
         }
       },
       404: {
@@ -132,6 +139,7 @@ const updateTaskSchema={
         }
       }
     }
-    }
-}
+  }
+};
+
 module.exports ={createTaskSchema ,getTaskByIdSchema ,getAllTasksSchema, updateTaskSchema}
