@@ -52,6 +52,21 @@ async updateTaskController(req , res) {
     res.status(500).send({ statusCode:500 , message:'Internal Server Error' })
     }
 
+},
+
+async deleteTaskController(req , res) {
+    try {
+        const id = req.params.id;
+
+         await taskService.deleteTaskService(id)
+        res.status(200).send( {statusCode:200 ,message:'Task deleted successfully'})
+    } catch (error) {
+    if (error.message.includes('not found')) {
+      res.status(404).send({ statusCode: 404 , message: error.message})
+    }
+    res.status(500).send({ statusCode:500 , message:'Internal Server Error' })
+    }
+
 }
 
 }

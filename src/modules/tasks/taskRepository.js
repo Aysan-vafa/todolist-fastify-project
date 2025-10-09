@@ -33,6 +33,12 @@ return prisma.task.findFirst({
         });
 
         return updatedTask;
+    },
+
+    async deleteTask(id){
+     await prisma.task.delete({
+        where:{id}
+     });
     }
 
 }

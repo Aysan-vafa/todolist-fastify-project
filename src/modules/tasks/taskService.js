@@ -48,5 +48,15 @@ module.exports={
         } catch (error) {
          throw error;
         }
+    },
+
+     async deleteTaskService(id) {
+        try {
+            const task = await this.getTaskByIdService(id);
+             await taskRepository.deleteTask(task.id);
+            
+        } catch (error) {
+         throw error;
+        }
     }
 }

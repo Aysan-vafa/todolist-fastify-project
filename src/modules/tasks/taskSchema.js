@@ -142,4 +142,45 @@ const updateTaskSchema = {
   }
 };
 
-module.exports ={createTaskSchema ,getTaskByIdSchema ,getAllTasksSchema, updateTaskSchema}
+const deleteTaskSchema={
+    schema:{
+        params:{
+            type:'object',
+            required:['id'],
+            properties:{
+                id:{type:'string' , format:'uuid'}
+            }
+        },
+            response:{
+                200:{
+                type:'object',
+                properties:{
+                    statusCode:{type :'number'},
+                    message:{type: 'string'},
+                    data:{
+                        type:'object',
+                        properties:{
+                            id:{type:'string'},
+                            title:{type:'string'},
+                            status:{type:'string'},
+                            description:{type:'string',nullable:true},
+                            id:{type:'string'},
+                            createdAt:{type:'string'},
+                             updatedAt:{type:'string'},
+                        }
+                    }
+                }
+
+            },
+            400:{
+                type:'object',
+                properties:{
+                    statusCode:{type :'number'},
+                    message:{type : 'string'}
+                }
+            }
+        }
+        }
+    }
+
+module.exports ={createTaskSchema ,getTaskByIdSchema ,getAllTasksSchema, updateTaskSchema ,deleteTaskSchema}
