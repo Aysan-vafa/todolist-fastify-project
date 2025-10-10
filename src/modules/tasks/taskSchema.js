@@ -65,7 +65,7 @@ const getTaskByIdSchema={
           }
         }
       },
-        400:{
+        404:{
         type: 'object',
         properties: {
           statusCode: { type: 'number' },
@@ -76,12 +76,18 @@ const getTaskByIdSchema={
     }}
 
  const getAllTasksSchema ={
-        response: {
+    schema:{
+ response: {
   200: {
-    type: 'array',
-    items: {
-      type: 'object',
-      properties: {
+    type: 'object',
+    properties:{
+        statusCode:{type:'number'},
+        message:{type:'string'},
+        data:{
+        type:'array',
+      items: {
+        type:'object' ,
+        properties: {
         id: { type: 'string' },
         title: { type: 'string' },
         description: { type: 'string', nullable: true },
@@ -89,6 +95,9 @@ const getTaskByIdSchema={
         createdAt: { type: 'string' },
         updatedAt: { type: 'string' }
       }
+    }
+}
+}
     }
   }
 }
@@ -157,22 +166,9 @@ const deleteTaskSchema={
                 properties:{
                     statusCode:{type :'number'},
                     message:{type: 'string'},
-                    data:{
-                        type:'object',
-                        properties:{
-                            id:{type:'string'},
-                            title:{type:'string'},
-                            status:{type:'string'},
-                            description:{type:'string',nullable:true},
-                            id:{type:'string'},
-                            createdAt:{type:'string'},
-                             updatedAt:{type:'string'},
-                        }
-                    }
-                }
-
+               }
             },
-            400:{
+            404:{
                 type:'object',
                 properties:{
                     statusCode:{type :'number'},
