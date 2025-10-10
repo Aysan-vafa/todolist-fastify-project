@@ -114,7 +114,6 @@ const updateTaskSchema = {
     },
     body: {
       type: 'object',
-      required: ['title', 'status', 'description'],
       properties: {
         title: { type: 'string', minLength: 3, maxLength: 100 },
         description: { type: 'string', maxLength: 250, nullable: true },
